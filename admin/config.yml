@@ -78,7 +78,7 @@ collections:
         label: "3. Fotky v galerii"
         file: "data/galerie.json"
         format: json
-        description: "Fotky na stránce Galerie. Pořadí měň přetažením za ikonu vlevo nahoře u fotky."
+        description: "Fotky na stránce Galerie. Stačí nahrát obrázek, popisky jsou nepovinné. Pořadí měň přetažením."
         fields:
           - label: "Fotky"
             name: "polozky"
@@ -89,9 +89,9 @@ collections:
             hint: "Klikni na šipku vlevo u fotky a otevřeš ji k úpravě. Fotky si předem zmenši, ideálně na šířku okolo 1600 px."
             fields:
               - { label: "Obrázek", name: "soubor", widget: "image" }
-              - { label: "Popisek česky", name: "popis", widget: "string" }
-              - { label: "Popisek německy", name: "popis_de", widget: "string", hint: "Povinné. Bez něj se nová verze webu nenasadí." }
-              - { label: "Popisek anglicky", name: "popis_en", widget: "string", hint: "Povinné. Bez něj se nová verze webu nenasadí." }
+              - { label: "Popisek česky", name: "popis", widget: "string", required: false, hint: "Nepovinné. Můžeš nechat prázdné a doplnit později." }
+              - { label: "Popisek německy", name: "popis_de", widget: "string", required: false, hint: "Nepovinné. Prázdné pole zobrazí český popisek." }
+              - { label: "Popisek anglicky", name: "popis_en", widget: "string", required: false, hint: "Nepovinné. Prázdné pole zobrazí český popisek." }
               - label: "Velikost dlaždice"
                 name: "velikost"
                 widget: "select"
