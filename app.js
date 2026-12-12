@@ -431,10 +431,12 @@ function renderGalerie() {
     const mod = f.velikost && f.velikost !== 'normal'
       ? ' gallery-item--' + esc(f.velikost) : '';
     const popis = esc(langField(f, 'popis'));
+    // A photo may be uploaded without any caption; fall back to the dog's
+    // name for alt text and leave the caption line out entirely.
     return `
       <figure class="gallery-item${mod}">
-        <img src="${esc(f.soubor)}" alt="${popis}" loading="lazy" />
-        <figcaption>${popis}</figcaption>
+        <img src="${esc(f.soubor)}" alt="${popis || 'Ricky'}" loading="lazy" />
+        ${popis ? `<figcaption>${popis}</figcaption>` : ''}
       </figure>`;
   }).join('');
 }
