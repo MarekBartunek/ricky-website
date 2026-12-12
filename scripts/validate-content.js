@@ -45,9 +45,8 @@ if (!Array.isArray(galerie) || galerie.length === 0) {
     const at = 'Fotka č. ' + (i + 1);
     if (!filled(f.soubor)) fail(at + ': chybí obrázek.');
     else if (!exists(f.soubor)) fail(at + ': obrázek neexistuje (' + f.soubor + ').');
-    if (!filled(f.popis))    fail(at + ': chybí popisek česky.');
-    if (!filled(f.popis_de)) fail(at + ' („' + (f.popis || '?') + '“): chybí popisek německy.');
-    if (!filled(f.popis_en)) fail(at + ' („' + (f.popis || '?') + '“): chybí popisek anglicky.');
+    // Popisky jsou nepovinné: fotka se dá nahrát i bez textu.
+    // Prázdný německý nebo anglický popisek zobrazí na webu ten český.
     if (f.velikost && !['normal', 'large', 'wide'].includes(f.velikost)) {
       fail(at + ': neznámá velikost dlaždice (' + f.velikost + ').');
     }
