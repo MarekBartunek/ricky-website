@@ -1,21 +1,10 @@
 {
   "polozky": [
     {
-      "nazev": "CAC",
-      "pocet": 18,
-      "zvyraznit": true
-    },
-    {
-      "nazev": "CACIB",
+      "nazev": "Vítěz výstavy",
+      "nazev_de": "Ausstellungssieger",
+      "nazev_en": "Show Winner",
       "pocet": 13
-    },
-    {
-      "nazev": "CAJC",
-      "pocet": 4
-    },
-    {
-      "nazev": "FCI-CACIB-J",
-      "pocet": 1
     },
     {
       "nazev": "BOB",
@@ -26,40 +15,53 @@
       "pocet": 7
     },
     {
+      "nazev": "CACIB",
+      "pocet": 12
+    },
+    {
+      "nazev": "Res. CACIB",
+      "pocet": 6
+    },
+    {
+      "nazev": "Best CAC male",
+      "pocet": 3
+    },
+    {
+      "nazev": "CAC",
+      "pocet": 22,
+      "zvyraznit": true
+    },
+    {
+      "nazev": "Německý klubový CAC",
+      "nazev_de": "Deutscher Klub-CAC",
+      "nazev_en": "German Club CAC",
+      "pocet": 4
+    },
+    {
+      "nazev": "Res. CAC",
+      "pocet": 1
+    },
+    {
+      "nazev": "Crufts qualification",
+      "pocet": 1
+    },
+    {
+      "nazev": "Evropský klubový vítěz mladých",
+      "nazev_de": "Europäischer Klubjugendsieger",
+      "nazev_en": "European Club Youth Winner",
+      "pocet": 1
+    },
+    {
       "nazev": "BOJ",
       "pocet": 2
     },
     {
-      "nazev": "res-CAC",
-      "pocet": 1
+      "nazev": "CACIB-J",
+      "pocet": 2
     },
     {
-      "nazev": "res-CACIB",
-      "pocet": 5
-    },
-    {
-      "nazev": "Národní vítěz",
-      "nazev_de": "Nationaler Sieger",
-      "nazev_en": "National Winner",
-      "pocet": 12
-    },
-    {
-      "nazev": "Oblastní vítěz",
-      "nazev_de": "Regionalsieger",
-      "nazev_en": "Regional Winner",
-      "pocet": 1
-    },
-    {
-      "nazev": "Klubový německý vítěz",
-      "nazev_de": "Deutscher Klubsieger",
-      "nazev_en": "German Club Winner",
-      "pocet": 4
-    },
-    {
-      "nazev": "Čekatel německého šampionátu (VDH)",
-      "nazev_de": "Anw. Dt. Ch. VDH",
-      "nazev_en": "German Champion Candidate (VDH)",
-      "pocet": 4
+      "nazev": "CAJC",
+      "pocet": 3
     }
   ]
 }
