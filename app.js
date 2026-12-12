@@ -487,9 +487,24 @@ function renderTituly() {
   }).join('');
 }
 
-fetch('/content.json')
-  .then(r => r.json())
-  .then(data => {
+/* Content is split into one small file per section, so each one is its own
+   page in the admin. Loaded together here and merged into the shape the
+   render functions expect. */
+Promise.all([
+  ['galerie',           '/data/galerie.json'],
+  ['vystavni_vysledky', '/data/vysledky.json'],
+  ['tituly',            '/data/tituly.json'],
+  ['texty',             '/data/texty.json'],
+  ['rodokmen',          '/data/rodokmen.json'],
+].map(([key, url]) =>
+  fetch(url).then(r => r.json()).then(j => [key, j]).catch(() => [key, null])
+))
+  .then(parts => {
+    const data = {};
+    parts.forEach(([key, json]) => {
+      if (!json) return;
+      data[key] = Array.isArray(json.polozky) ? json.polozky : json;
+    });
     siteContent = data;
 
     // Pedigree (rodokmen) link — shown only when a URL is set in the CMS.
@@ -504,6 +519,7 @@ fetch('/content.json')
     if (data.texty) {
       Object.keys(data.texty).forEach(key => {
         const blok = data.texty[key];
+        if (!blok || typeof blok !== 'object') return;
         ['cs', 'de', 'en'].forEach(l => {
           if (i18n[l] && blok[l]) i18n[l][key] = blok[l];
         });
@@ -512,7 +528,6 @@ fetch('/content.json')
     }
 
     renderGalerie();
-
     renderPocty();
     renderTituly();
   })
