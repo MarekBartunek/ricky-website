@@ -1094,3 +1094,26 @@ a.title-card--clickable:hover .title-diploma-hint {
 /* The hidden attribute must win over the flex display above, otherwise a
    counter with no value still renders as an empty tile. */
 .award-count-item[hidden] { display: none; }
+
+
+/* Discreet link to the editing panel, for the owners. Sits under the
+   copyright line in the footer. */
+.footer-admin {
+  /* inherit the footer's own text colour, otherwise the browser paints it
+     link-blue (or purple once visited) against the dark brown. */
+  color: inherit;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  margin-top: var(--space-4, 1rem);
+  padding: 0.45em 1em;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: var(--text-sm, 0.875rem);
+  text-decoration: none;
+  opacity: 0.55;
+  transition: opacity 0.2s ease;
+}
+.footer-admin:hover,
+.footer-admin:focus-visible { opacity: 1; color: inherit; }
+.footer-admin-icon { font-size: 0.9em; }
