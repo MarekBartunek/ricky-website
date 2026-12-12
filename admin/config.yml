@@ -10,33 +10,88 @@ public_folder: images
 site_url: https://belgickygrifon-ricky.com
 display_url: https://belgickygrifon-ricky.com
 
-# Po každém Publikovat proběhne kontrola obsahu (scripts/validate-content.js).
-# Když něco chybí, nová verze se nenasadí a na webu zůstane ta předchozí.
-#
-# POZOR: všechny sekce musí být v JEDNOM záznamu.
-# Decap rozlišuje záznamy podle cesty k souboru — kdyby jich víc ukazovalo
-# na content.json, zobrazí se všechny jako ten první a zbytek je nedostupný.
+# Každá sekce má svůj vlastní soubor v data/. Díky tomu je v administraci
+# vlevo pět krátkých stránek místo jedné dlouhé.
+# Pozor: dva záznamy nesmí ukazovat na stejný soubor, jinak se v menu
+# zobrazí vícekrát ten první a na zbytek se nedá kliknout.
 collections:
   - name: "obsah"
-    label: "Obsah webu"
+    label: "Web Ricky"
+    editor:
+      preview: false
     files:
-      - name: "web"
-        label: "Web Ricky"
-        file: "content.json"
-        format: json
-        fields:
 
-          # ---------------- galerie ----------------
-          - label: "📷 Fotky v galerii"
-            name: "galerie"
+      # ---------------- 1. počty ocenění ----------------
+      - name: "vysledky"
+        label: "1. Počty ocenění"
+        file: "data/vysledky.json"
+        format: json
+        description: "Velká čísla na stránce Ocenění. Po výstavě přepiš číslo a dole klikni na Publikovat."
+        fields:
+          - label: "Ocenění"
+            name: "polozky"
+            label_singular: "Ocenění"
+            widget: "list"
+            collapsed: false
+            summary: "{{fields.nazev}} — {{fields.pocet}}×"
+            fields:
+              - { label: "Název", name: "nazev", widget: "string", hint: "Např. CAC nebo Národní vítěz." }
+              - { label: "Počet", name: "pocet", widget: "number", value_type: "int", min: 0, default: 0, hint: "Nula znamená, že se dlaždice na webu nezobrazí." }
+              - { label: "Název německy", name: "nazev_de", widget: "string", required: false, hint: "U zkratek jako CAC nech prázdné." }
+              - { label: "Název anglicky", name: "nazev_en", widget: "string", required: false, hint: "U zkratek jako CAC nech prázdné." }
+              - { label: "Zlatá dlaždice", name: "zvyraznit", widget: "boolean", required: false, default: false }
+
+      # ---------------- 2. tituly ----------------
+      - name: "tituly"
+        label: "2. Šampionské tituly"
+        file: "data/tituly.json"
+        format: json
+        description: "Karty s tituly. Nový titul přidáš tlačítkem Přidat úplně dole."
+        fields:
+          - label: "Tituly"
+            name: "polozky"
+            label_singular: "Titul"
+            widget: "list"
+            collapsed: false
+            summary: "{{fields.nazev}}"
+            fields:
+              - { label: "Název česky", name: "nazev", widget: "string" }
+              - { label: "Název německy", name: "nazev_de", widget: "string", hint: "Povinné. Bez něj se nová verze webu nenasadí." }
+              - { label: "Název anglicky", name: "nazev_en", widget: "string", hint: "Povinné. Bez něj se nová verze webu nenasadí." }
+              - { label: "Organizace", name: "organizace", widget: "string", hint: "Např. ČMKU, ÖKV, FCI." }
+              - { label: "Soubor s diplomem", name: "diplom", widget: "string", required: false, hint: "Např. diplomy/cesky_sampion.pdf. Nech prázdné, pokud diplom nemáš." }
+              - label: "Barva karty"
+                name: "stupen"
+                widget: "select"
+                default: "gold"
+                options:
+                  - { label: "Zlatá", value: "gold" }
+                  - { label: "Stříbrná", value: "silver" }
+              - label: "Ikona"
+                name: "ikona"
+                widget: "select"
+                default: "🏆"
+                options: ["🏆", "🥇", "🏅", "🥈", "⭐"]
+
+      # ---------------- 3. fotky ----------------
+      - name: "galerie"
+        label: "3. Fotky v galerii"
+        file: "data/galerie.json"
+        format: json
+        description: "Fotky na stránce Galerie. Pořadí měň přetažením za ikonu vlevo nahoře u fotky."
+        fields:
+          - label: "Fotky"
+            name: "polozky"
             label_singular: "Fotka"
             widget: "list"
             collapsed: true
-            hint: "Pořadí měň přetažením. Fotky si předem zmenši, ideálně na šířku okolo 1600 px."
             summary: "{{fields.popis}}"
+            hint: "Klikni na šipku vlevo u fotky a otevřeš ji k úpravě. Fotky si předem zmenši, ideálně na šířku okolo 1600 px."
             fields:
               - { label: "Obrázek", name: "soubor", widget: "image" }
-              - { label: "Popisek (česky)", name: "popis", widget: "string" }
+              - { label: "Popisek česky", name: "popis", widget: "string" }
+              - { label: "Popisek německy", name: "popis_de", widget: "string", hint: "Povinné. Bez něj se nová verze webu nenasadí." }
+              - { label: "Popisek anglicky", name: "popis_en", widget: "string", hint: "Povinné. Bez něj se nová verze webu nenasadí." }
               - label: "Velikost dlaždice"
                 name: "velikost"
                 widget: "select"
@@ -45,99 +100,59 @@ collections:
                   - { label: "Normální", value: "normal" }
                   - { label: "Velká", value: "large" }
                   - { label: "Široká", value: "wide" }
-              - { label: "Popisek (německy)", name: "popis_de", widget: "string", hint: "Povinné. Bez něj se nová verze webu nenasadí." }
-              - { label: "Popisek (anglicky)", name: "popis_en", widget: "string", hint: "Povinné. Bez něj se nová verze webu nenasadí." }
 
-          # ---------------- počty ocenění ----------------
-          - label: "🏆 Počty ocenění"
-            name: "vystavni_vysledky"
-            label_singular: "Ocenění"
-            widget: "list"
-            collapsed: true
-            hint: "Velká čísla na webu. Po nové výstavě přičti jedničku. Počet 0 se na webu nezobrazí. Nové ocenění přidáš tlačítkem dole — není potřeba nic programovat."
-            summary: "{{fields.nazev}} — {{fields.pocet}}×"
-            fields:
-              - { label: "Název / zkratka", name: "nazev", widget: "string", hint: "Např. CAC nebo Národní vítěz." }
-              - { label: "Počet", name: "pocet", widget: "number", value_type: "int", min: 0, default: 0 }
-              - { label: "Německy", name: "nazev_de", widget: "string", required: false, hint: "Nech prázdné u zkratek (CAC, BOB). Vyplň u slov, např. Nationaler Sieger." }
-              - { label: "Anglicky", name: "nazev_en", widget: "string", required: false, hint: "Nech prázdné u zkratek. Vyplň u slov, např. National Winner." }
-              - { label: "Zvýraznit dlaždici", name: "zvyraznit", widget: "boolean", required: false, default: false }
-
-          # ---------------- tituly ----------------
-          - label: "🥇 Šampionské tituly"
-            name: "tituly"
-            label_singular: "Titul"
-            widget: "list"
-            collapsed: true
-            summary: "{{fields.nazev}}"
-            fields:
-              - { label: "Název titulu (česky)", name: "nazev", widget: "string" }
-              - { label: "Název titulu (německy)", name: "nazev_de", widget: "string", hint: "Povinné. Bez něj se nová verze webu nenasadí." }
-              - { label: "Název titulu (anglicky)", name: "nazev_en", widget: "string", hint: "Povinné. Bez něj se nová verze webu nenasadí." }
-              - { label: "Organizace", name: "organizace", widget: "string" }
-              - label: "Stupeň"
-                name: "stupen"
-                widget: "select"
-                options:
-                  - { label: "Zlatý", value: "gold" }
-                  - { label: "Stříbrný", value: "silver" }
-              - label: "Ikona"
-                name: "ikona"
-                widget: "select"
-                options: ["🏆", "🥇", "🏅", "🥈", "⭐"]
-              - { label: "Diplom", name: "diplom", widget: "string", required: false, hint: "Např. diplomy/evropsky_vitez_mladych.pdf" }
-
-          # ---------------- texty ----------------
-          - label: "✏️ Texty na webu"
-            name: "texty"
+      # ---------------- 4. texty ----------------
+      - name: "texty"
+        label: "4. Texty na webu"
+        file: "data/texty.json"
+        format: json
+        description: "Nadpisy a odstavce. Tučné písmo se píše jako <strong>text</strong>."
+        fields:
+          - label: "Nadpis „O mně“"
+            name: "about_title"
             widget: "object"
-            collapsed: true
             fields:
-              - label: "Nadpis „O mně“"
-                name: "about_title"
-                widget: "object"
-                fields:
-                  - { label: "Česky", name: "cs", widget: "string" }
-                  - { label: "Německy", name: "de", widget: "string" }
-                  - { label: "Anglicky", name: "en", widget: "string" }
-              - label: "Úvodní odstavec"
-                name: "about_intro"
-                widget: "object"
-                hint: "Tučné písmo se píše jako <strong>text</strong>."
-                fields:
-                  - { label: "Česky", name: "cs", widget: "text" }
-                  - { label: "Německy", name: "de", widget: "text" }
-                  - { label: "Anglicky", name: "en", widget: "text" }
-              - label: "Druhý odstavec (zdraví, majitelka)"
-                name: "about_body"
-                widget: "object"
-                fields:
-                  - { label: "Česky", name: "cs", widget: "text" }
-                  - { label: "Německy", name: "de", widget: "text" }
-                  - { label: "Anglicky", name: "en", widget: "text" }
-              - label: "Podnadpis u galerie"
-                name: "gallery_subtitle"
-                widget: "object"
-                fields:
-                  - { label: "Česky", name: "cs", widget: "string" }
-                  - { label: "Německy", name: "de", widget: "string" }
-                  - { label: "Anglicky", name: "en", widget: "string" }
-              - label: "Podnadpis u ocenění"
-                name: "awards_subtitle"
-                widget: "object"
-                fields:
-                  - { label: "Česky", name: "cs", widget: "string" }
-                  - { label: "Německy", name: "de", widget: "string" }
-                  - { label: "Anglicky", name: "en", widget: "string" }
-
-          # ---------------- rodokmen ----------------
-          - label: "📄 Rodokmen"
-            name: "rodokmen"
+              - { label: "Česky", name: "cs", widget: "string" }
+              - { label: "Německy", name: "de", widget: "string" }
+              - { label: "Anglicky", name: "en", widget: "string" }
+          - label: "Úvodní odstavec"
+            name: "about_intro"
             widget: "object"
-            collapsed: true
             fields:
-              - label: "Odkaz na rodokmen"
-                name: "url"
-                widget: "string"
-                required: false
-                hint: "Např. diplomy/rodokmen.pdf. Když pole vymažeš, tlačítko na webu zmizí."
+              - { label: "Česky", name: "cs", widget: "text" }
+              - { label: "Německy", name: "de", widget: "text" }
+              - { label: "Anglicky", name: "en", widget: "text" }
+          - label: "Druhý odstavec (zdraví, majitelka)"
+            name: "about_body"
+            widget: "object"
+            fields:
+              - { label: "Česky", name: "cs", widget: "text" }
+              - { label: "Německy", name: "de", widget: "text" }
+              - { label: "Anglicky", name: "en", widget: "text" }
+          - label: "Podnadpis u galerie"
+            name: "gallery_subtitle"
+            widget: "object"
+            fields:
+              - { label: "Česky", name: "cs", widget: "string" }
+              - { label: "Německy", name: "de", widget: "string" }
+              - { label: "Anglicky", name: "en", widget: "string" }
+          - label: "Podnadpis u ocenění"
+            name: "awards_subtitle"
+            widget: "object"
+            fields:
+              - { label: "Česky", name: "cs", widget: "string" }
+              - { label: "Německy", name: "de", widget: "string" }
+              - { label: "Anglicky", name: "en", widget: "string" }
+
+      # ---------------- 5. rodokmen ----------------
+      - name: "rodokmen"
+        label: "5. Rodokmen"
+        file: "data/rodokmen.json"
+        format: json
+        description: "Tlačítko Rodokmen na stránce O mně."
+        fields:
+          - label: "Soubor s rodokmenem"
+            name: "url"
+            widget: "string"
+            required: false
+            hint: "Např. diplomy/rodokmen.pdf. Když pole vymažeš, tlačítko na webu zmizí."
