@@ -1,58 +1,130 @@
 {
-  "vystavni_vysledky": {
-    "cac": 15,
-    "cacib": 11,
-    "cajc": 3,
-    "fci_cacib_j": 1,
-    "bob": 9,
-    "bos": 4,
-    "boj": 2,
-    "res_cac": 0,
-    "res_cacib": 2,
-    "narodni_vitez": 12,
-    "klubovy_nemecky_vitez": 4,
-    "oblastni_vitez": 1
-  },
+  "vystavni_vysledky": [
+    {
+      "nazev": "CAC",
+      "pocet": 18,
+      "zvyraznit": true
+    },
+    {
+      "nazev": "CACIB",
+      "pocet": 13
+    },
+    {
+      "nazev": "CAJC",
+      "pocet": 4
+    },
+    {
+      "nazev": "FCI-CACIB-J",
+      "pocet": 1
+    },
+    {
+      "nazev": "BOB",
+      "pocet": 8
+    },
+    {
+      "nazev": "BOS",
+      "pocet": 7
+    },
+    {
+      "nazev": "BOJ",
+      "pocet": 2
+    },
+    {
+      "nazev": "res-CAC",
+      "pocet": 1
+    },
+    {
+      "nazev": "res-CACIB",
+      "pocet": 5
+    },
+    {
+      "nazev": "Národní vítěz",
+      "nazev_de": "Nationaler Sieger",
+      "nazev_en": "National Winner",
+      "pocet": 12
+    },
+    {
+      "nazev": "Oblastní vítěz",
+      "nazev_de": "Regionalsieger",
+      "nazev_en": "Regional Winner",
+      "pocet": 1
+    },
+    {
+      "nazev": "Klubový německý vítěz",
+      "nazev_de": "Deutscher Klubsieger",
+      "nazev_en": "German Club Winner",
+      "pocet": 4
+    },
+    {
+      "nazev": "Čekatel německého šampionátu (VDH)",
+      "nazev_de": "Anw. Dt. Ch. VDH",
+      "nazev_en": "German Champion Candidate (VDH)",
+      "pocet": 4
+    }
+  ],
   "tituly": [
     {
-      "nazev": "Evropský Klubový Vítěz Mladých",
-      "i18n_key": "title_european",
-      "organizace": "Euro Griffon Papillon",
+      "nazev": "Mezinárodní šampion krásy C.I.B.",
+      "nazev_de": "Internationaler Schönheitschampion C.I.B.",
+      "nazev_en": "International Beauty Champion C.I.B.",
+      "organizace": "FCI",
       "stupen": "gold",
       "ikona": "🏆",
+      "diplom": "diplomy/cib_mezinarodni_sampion.pdf"
+    },
+    {
+      "nazev": "Český Grand Šampion",
+      "nazev_de": "Tschechischer Grand Champion",
+      "nazev_en": "Czech Grand Champion",
+      "organizace": "ČMKU",
+      "stupen": "gold",
+      "ikona": "🏆",
+      "diplom": "diplomy/cesky_grand_sampion.pdf"
+    },
+    {
+      "nazev": "Rakouský Grand Champion",
+      "nazev_de": "Österreichischer Grand Champion",
+      "nazev_en": "Austrian Grand Champion",
+      "organizace": "ÖKV",
+      "stupen": "gold",
+      "ikona": "🏆",
+      "diplom": "diplomy/rakousky_grand_sampion.pdf"
+    },
+    {
+      "nazev": "Český Šampion",
+      "nazev_de": "Tschechischer Champion",
+      "nazev_en": "Czech Champion",
+      "organizace": "ČMKU",
+      "stupen": "silver",
+      "ikona": "🏅",
+      "diplom": "diplomy/cesky_sampion.pdf"
+    },
+    {
+      "nazev": "Rakouský Šampion",
+      "nazev_de": "Österreichischer Champion",
+      "nazev_en": "Austrian Champion",
+      "organizace": "ÖKV",
+      "stupen": "silver",
+      "ikona": "🏅",
+      "diplom": "diplomy/rakousky_sampion.pdf"
+    },
+    {
+      "nazev": "Evropský Klubový Vítěz Mladých",
+      "nazev_de": "Europäischer Klubjugendsieger",
+      "nazev_en": "European Club Youth Winner",
+      "organizace": "Euro Griffon Papillon",
+      "stupen": "gold",
+      "ikona": "🥇",
       "diplom": "diplomy/evropsky_vitez_mladych.pdf"
     },
     {
       "nazev": "Český Juniorský Šampion",
-      "i18n_key": "title_czech_junior",
-      "organizace": "ČKS",
+      "nazev_de": "Tschechischer Jugendchampion",
+      "nazev_en": "Czech Junior Champion",
+      "organizace": "ČMKU",
       "stupen": "gold",
       "ikona": "🥇",
       "diplom": "diplomy/cesky_juniorsky_sampion.pdf"
-    },
-    {
-      "nazev": "Český Šampion",
-      "i18n_key": "title_czech_champion",
-      "organizace": "ČKS",
-      "stupen": "silver",
-      "ikona": "🏅",
-      "diplom": "diplomy/vitez_specialni_vystavy.pdf"
-    },
-    {
-      "nazev": "Rakouský Šampion",
-      "i18n_key": "title_austrian",
-      "organizace": "ÖKV",
-      "stupen": "silver",
-      "ikona": "🏅",
-      "diplom": "diplomy/rakousky_juniorsky_sampion.pdf"
-    },
-    {
-      "nazev": "Rakouský Grand Champion",
-      "i18n_key": "title_austrian_gc",
-      "organizace": "ÖKV",
-      "stupen": "gold",
-      "ikona": "🏆",
-      "diplom": ""
     }
   ],
   "galerie": [

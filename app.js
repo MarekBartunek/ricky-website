@@ -27,6 +27,7 @@ const i18n = {
     health_cardio:   'Výborné kardiologické vyšetření vč. zátěžového',
     health_genetic:  'Genetické vyšetření',
     pedigree_button: 'Rodokmen',
+    diploma_hint: 'Zobrazit diplom →',
     gallery_title:   'Moje fotky',
     gallery_subtitle:'Od výstavního ringu až po pohodičku doma — to jsem já.',
     gallery_cap1:    'Na výstavě',
@@ -89,6 +90,7 @@ const i18n = {
     health_cardio:   'Hervorragende kardiologische Untersuchung inkl. Belastungstest',
     health_genetic:  'Genetische Untersuchung',
     pedigree_button: 'Ahnentafel',
+    diploma_hint: 'Diplom ansehen →',
     gallery_title:   'Meine Fotos',
     gallery_subtitle:'Vom Ausstellungsring bis zur Gemütlichkeit zu Hause — das bin ich.',
     gallery_cap1:    'Bei der Ausstellung',
@@ -151,6 +153,7 @@ const i18n = {
     health_cardio:   'Excellent cardiac examination incl. stress test',
     health_genetic:  'Genetic testing clear',
     pedigree_button: 'Pedigree',
+    diploma_hint: 'View diploma →',
     gallery_title:   'My Photos',
     gallery_subtitle:'From the show ring to cosy moments at home — that\'s me.',
     gallery_cap1:    'At the show',
@@ -239,6 +242,8 @@ function applyTranslation(lang) {
   // Redraw CMS-driven gallery in the new language.
   // Guarded because this runs before content.json has loaded.
   if (typeof renderGalerie === 'function') renderGalerie();
+  if (typeof renderPocty === 'function') renderPocty();
+  if (typeof renderTituly === 'function') renderTituly();
 
   // Update lang buttons
   document.querySelectorAll('.lang-btn').forEach(btn => {
@@ -431,6 +436,57 @@ function renderGalerie() {
   }).join('');
 }
 
+/* Normalise the award counters. Current shape is a list of
+   { nazev, nazev_de, nazev_en, pocet, zvyraznit }. The old shape was an
+   object keyed by code; still accepted so an out-of-order deploy can't
+   blank the section. */
+function poctyList() {
+  const v = (siteContent && siteContent.vystavni_vysledky) || [];
+  if (Array.isArray(v)) return v;
+  return Object.keys(v).map(k => ({ nazev: k.toUpperCase().replace(/_/g, '-'), pocet: v[k] }));
+}
+
+/* Draw the award counters from content.json. A counter at 0 is left out,
+   which is how res-CAC stays hidden until it is actually won. */
+function renderPocty() {
+  const box = document.querySelector('.award-counts');
+  if (!box) return;
+  const rows = poctyList().filter(r => Number(r.pocet) > 0);
+  if (!rows.length) return;
+  box.innerHTML = rows.map(r => {
+    const hl = r.zvyraznit ? ' award-count-item--highlight' : '';
+    return `
+      <div class="award-count-item${hl}">
+        <span class="award-count-number">${esc(r.pocet)}×</span>
+        <span class="award-count-label">${esc(langField(r, 'nazev'))}</span>
+      </div>`;
+  }).join('');
+}
+
+/* Draw the championship title cards from content.json. Names come from the
+   data in all three languages, so adding a title in the CMS needs no code
+   change. */
+function renderTituly() {
+  const box = document.querySelector('.title-cards');
+  const list = (siteContent && siteContent.tituly) || [];
+  if (!box || !list.length) return;
+  const hint = (i18n[currentLang] && i18n[currentLang].diploma_hint) || 'Zobrazit diplom →';
+  box.innerHTML = list.map(t => {
+    const diplom = (t.diplom || '').trim();
+    const stupen = t.stupen === 'silver' ? 'silver' : 'gold';
+    return `
+      <a href="${diplom ? esc(diplom) : '#'}" ${diplom ? 'target="_blank" rel="noopener"' : 'onclick="return false"'}
+         class="title-card title-card--${stupen} title-card--clickable">
+        <div class="title-icon">${esc(t.ikona || '🏆')}</div>
+        <div class="title-info">
+          <div class="title-name">${esc(langField(t, 'nazev'))}</div>
+          <div class="title-org">${esc(t.organizace || '')}</div>
+        </div>
+        ${diplom ? `<div class="title-diploma-hint">${esc(hint)}</div>` : ''}
+      </a>`;
+  }).join('');
+}
+
 fetch('/content.json')
   .then(r => r.json())
   .then(data => {
@@ -457,34 +513,8 @@ fetch('/content.json')
 
     renderGalerie();
 
-    // Update award counts. Matched on data-count-key rather than DOM order, so
-    // a new counter can be added to the HTML without shifting the others.
-    const v = data.vystavni_vysledky || {};
-    document.querySelectorAll('.award-count-item[data-count-key]').forEach(item => {
-      const num = item.querySelector('.award-count-number');
-      const val = v[item.dataset.countKey];
-      if (num && val !== undefined) num.textContent = val + '\u00d7';
-      item.hidden = !val;   // hide counters that are missing or zero
-    });
-
-    // Rebuild title cards from content.json
-    const titleCards = document.querySelector('.title-cards');
-    if (titleCards && data.tituly && data.tituly.length) {
-      titleCards.innerHTML = data.tituly.map(t => `
-        <a href="${t.diplom || '#'}" target="_blank"
-           class="title-card title-card--${t.stupen} title-card--clickable"
-           rel="noopener" ${!t.diplom ? 'onclick="return false"' : ''}>
-          <div class="title-icon">${t.ikona}</div>
-          <div class="title-info">
-            <div class="title-name"${t.i18n_key ? ` data-i18n="${t.i18n_key}"` : ''}>${t.nazev}</div>
-            <div class="title-org">${t.organizace}</div>
-          </div>
-          ${t.diplom ? '<div class="title-diploma-hint">Zobrazit diplom →</div>' : ''}
-        </a>`).join('');
- 
-      // Re-apply current language so newly built cards are translated immediately
-      applyTranslation(currentLang);
-    }
+    renderPocty();
+    renderTituly();
   })
   .catch(() => {}); // Silently fall back to hardcoded HTML
  
