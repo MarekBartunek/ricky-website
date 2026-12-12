@@ -97,6 +97,34 @@
       "popis": "Mezi ostatními griffonky",
       "popis_de": "Unter anderen Griffons",
       "popis_en": "Among fellow griffons"
+    },
+    {
+      "soubor": "images/ricky_sbirka_stuh.jpg",
+      "velikost": "large",
+      "popis": "Se svou sbírkou stuh a diplomů",
+      "popis_de": "Mit seiner Sammlung von Schleifen und Diplomen",
+      "popis_en": "With his collection of rosettes and diplomas"
+    },
+    {
+      "soubor": "images/ricky_postoj_doma.jpg",
+      "velikost": "normal",
+      "popis": "Výstavní postoj doma",
+      "popis_de": "Ausstellungsstand zu Hause",
+      "popis_en": "Show stance at home"
+    },
+    {
+      "soubor": "images/ricky_profil.jpg",
+      "velikost": "normal",
+      "popis": "Z profilu",
+      "popis_de": "Im Profil",
+      "popis_en": "In profile"
+    },
+    {
+      "soubor": "images/ricky_vanoce.jpg",
+      "velikost": "normal",
+      "popis": "Vánoce u nás doma",
+      "popis_de": "Weihnachten bei uns zu Hause",
+      "popis_en": "Christmas at our place"
     }
   ]
 }
