@@ -1,12 +1,6 @@
 {
   "polozky": [
     {
-      "nazev": "Vítěz výstavy",
-      "nazev_de": "Ausstellungssieger",
-      "nazev_en": "Show Winner",
-      "pocet": 13
-    },
-    {
       "nazev": "BOB",
       "pocet": 8
     },
@@ -40,6 +34,12 @@
     {
       "nazev": "Res. CAC",
       "pocet": 1
+    },
+    {
+      "nazev": "Vítěz plemene výstavy v Rakousku a Německu",
+      "nazev_de": "Rassesieger bei Ausstellungen in Österreich und Deutschland",
+      "nazev_en": "Breed Winner at shows in Austria and Germany",
+      "pocet": 13
     },
     {
       "nazev": "Crufts qualification",
