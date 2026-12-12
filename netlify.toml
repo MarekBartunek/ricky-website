@@ -1,4 +1,8 @@
+# Před každým nasazením se spustí kontrola obsahu (scripts/validate-content.js).
+# Když kontrola najde chybu, nasazení se zastaví a na webu zůstane
+# poslední funkční verze.
 [build]
+  command = "node scripts/validate-content.js"
   publish = "."
 
 [[headers]]
