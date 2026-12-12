@@ -1,0 +1,102 @@
+{
+  "polozky": [
+    {
+      "soubor": "images/ricky_show1.jpg",
+      "velikost": "large",
+      "popis": "Na výstavě",
+      "popis_de": "Bei der Ausstellung",
+      "popis_en": "At the show"
+    },
+    {
+      "soubor": "images/ricky_garden.jpg",
+      "velikost": "normal",
+      "popis": "Na zahradě",
+      "popis_de": "Im Garten",
+      "popis_en": "In the garden"
+    },
+    {
+      "soubor": "images/ricky_chair.jpg",
+      "velikost": "normal",
+      "popis": "Moje oblíbené místo",
+      "popis_de": "Mein Lieblingsplatz",
+      "popis_en": "My favourite spot"
+    },
+    {
+      "soubor": "images/ricky_home1.jpg",
+      "velikost": "normal",
+      "popis": "Doma",
+      "popis_de": "Zu Hause",
+      "popis_en": "At home"
+    },
+    {
+      "soubor": "images/ricky_trophies.jpg",
+      "velikost": "wide",
+      "popis": "Moje sbírka trofejí",
+      "popis_de": "Meine Trophäensammlung",
+      "popis_en": "My trophy collection"
+    },
+    {
+      "soubor": "images/ricky_trick.jpg",
+      "velikost": "normal",
+      "popis": "Dávám pac!",
+      "popis_de": "Pfötchen geben!",
+      "popis_en": "Giving a paw!"
+    },
+    {
+      "soubor": "images/ricky_award1.jpg",
+      "velikost": "normal",
+      "popis": "S majitelkou po výhře",
+      "popis_de": "Mit der Besitzerin nach dem Sieg",
+      "popis_en": "With my owner after a win"
+    },
+    {
+      "soubor": "images/ricky_show2.jpg",
+      "velikost": "normal",
+      "popis": "Připraven na ring",
+      "popis_de": "Bereit für den Ring",
+      "popis_en": "Ready for the ring"
+    },
+    {
+      "soubor": "images/ricky_salzburg_cacib.jpg",
+      "velikost": "normal",
+      "popis": "CACIB Salzburg a BOB",
+      "popis_de": "CACIB Salzburg und BOB",
+      "popis_en": "CACIB Salzburg and BOB"
+    },
+    {
+      "soubor": "images/ricky_salzburg_stuhy.jpg",
+      "velikost": "normal",
+      "popis": "Stuhy ze Salzburgu",
+      "popis_de": "Schleifen aus Salzburg",
+      "popis_en": "Ribbons from Salzburg"
+    },
+    {
+      "soubor": "images/ricky_ring_posuzovani.jpg",
+      "velikost": "normal",
+      "popis": "V ringu před rozhodčí",
+      "popis_de": "Im Ring vor der Richterin",
+      "popis_en": "In the ring with the judge"
+    },
+    {
+      "soubor": "images/ricky_rozhodci_vitez.jpg",
+      "velikost": "normal",
+      "popis": "S rozhodčí po výhře",
+      "popis_de": "Mit der Richterin nach dem Sieg",
+      "popis_en": "With the judge after the win"
+    },
+    {
+      "soubor": "images/ricky_ring_stul.jpg",
+      "velikost": "normal",
+      "popis": "Posuzování na stole",
+      "popis_de": "Bewertung auf dem Tisch",
+      "popis_en": "Being judged on the table"
+    },
+    {
+      "soubor": "images/ricky_skupina_vitezove.jpg",
+      "velikost": "normal",
+      "popis": "Mezi ostatními griffonky",
+      "popis_de": "Unter anderen Griffons",
+      "popis_en": "Among fellow griffons"
+    }
+  ]
+}

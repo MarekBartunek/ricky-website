@@ -1,0 +1,65 @@
+{
+  "polozky": [
+    {
+      "nazev": "CAC",
+      "pocet": 18,
+      "zvyraznit": true
+    },
+    {
+      "nazev": "CACIB",
+      "pocet": 13
+    },
+    {
+      "nazev": "CAJC",
+      "pocet": 4
+    },
+    {
+      "nazev": "FCI-CACIB-J",
+      "pocet": 1
+    },
+    {
+      "nazev": "BOB",
+      "pocet": 8
+    },
+    {
+      "nazev": "BOS",
+      "pocet": 7
+    },
+    {
+      "nazev": "BOJ",
+      "pocet": 2
+    },
+    {
+      "nazev": "res-CAC",
+      "pocet": 1
+    },
+    {
+      "nazev": "res-CACIB",
+      "pocet": 5
+    },
+    {
+      "nazev": "Národní vítěz",
+      "nazev_de": "Nationaler Sieger",
+      "nazev_en": "National Winner",
+      "pocet": 12
+    },
+    {
+      "nazev": "Oblastní vítěz",
+      "nazev_de": "Regionalsieger",
+      "nazev_en": "Regional Winner",
+      "pocet": 1
+    },
+    {
+      "nazev": "Klubový německý vítěz",
+      "nazev_de": "Deutscher Klubsieger",
+      "nazev_en": "German Club Winner",
+      "pocet": 4
+    },
+    {
+      "nazev": "Čekatel německého šampionátu (VDH)",
+      "nazev_de": "Anw. Dt. Ch. VDH",
+      "nazev_en": "German Champion Candidate (VDH)",
+      "pocet": 4
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "polozky": [
+    {
+      "nazev": "Mezinárodní šampion krásy C.I.B.",
+      "nazev_de": "Internationaler Schönheitschampion C.I.B.",
+      "nazev_en": "International Beauty Champion C.I.B.",
+      "organizace": "FCI",
+      "stupen": "gold",
+      "ikona": "🏆",
+      "diplom": "diplomy/cib_mezinarodni_sampion.pdf"
+    },
+    {
+      "nazev": "Český Grand Šampion",
+      "nazev_de": "Tschechischer Grand Champion",
+      "nazev_en": "Czech Grand Champion",
+      "organizace": "ČMKU",
+      "stupen": "gold",
+      "ikona": "🏆",
+      "diplom": "diplomy/cesky_grand_sampion.pdf"
+    },
+    {
+      "nazev": "Rakouský Grand Champion",
+      "nazev_de": "Österreichischer Grand Champion",
+      "nazev_en": "Austrian Grand Champion",
+      "organizace": "ÖKV",
+      "stupen": "gold",
+      "ikona": "🏆",
+      "diplom": "diplomy/rakousky_grand_sampion.pdf"
+    },
+    {
+      "nazev": "Český Šampion",
+      "nazev_de": "Tschechischer Champion",
+      "nazev_en": "Czech Champion",
+      "organizace": "ČMKU",
+      "stupen": "silver",
+      "ikona": "🏅",
+      "diplom": "diplomy/cesky_sampion.pdf"
+    },
+    {
+      "nazev": "Rakouský Šampion",
+      "nazev_de": "Österreichischer Champion",
+      "nazev_en": "Austrian Champion",
+      "organizace": "ÖKV",
+      "stupen": "silver",
+      "ikona": "🏅",
+      "diplom": "diplomy/rakousky_sampion.pdf"
+    },
+    {
+      "nazev": "Evropský Klubový Vítěz Mladých",
+      "nazev_de": "Europäischer Klubjugendsieger",
+      "nazev_en": "European Club Youth Winner",
+      "organizace": "Euro Griffon Papillon",
+      "stupen": "gold",
+      "ikona": "🥇",
+      "diplom": "diplomy/evropsky_vitez_mladych.pdf"
+    },
+    {
+      "nazev": "Český Juniorský Šampion",
+      "nazev_de": "Tschechischer Jugendchampion",
+      "nazev_en": "Czech Junior Champion",
+      "organizace": "ČMKU",
+      "stupen": "gold",
+      "ikona": "🥇",
+      "diplom": "diplomy/cesky_juniorsky_sampion.pdf"
+    }
+  ]
+}
