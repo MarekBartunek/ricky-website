@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 /*
- * Kontrola obsahu před nasazením / Pre-deploy content check.
+ * Kontrola obsahu před nasazením.
  *
- * Netlify spouští tento skript při každém publikování z administrace.
- * Když něco nesedí, build spadne a na webu zůstane poslední funkční verze.
- * Nic se tedy nerozbije — jen se nová verze nenasadí.
+ * Netlify spustí tento skript při každém publikování z administrace.
+ * Když něco nesedí, nasazení se zastaví a na webu zůstane poslední
+ * funkční verze. Nic se nerozbije, jen se nová verze nenasadí.
  */
 'use strict';
 const fs = require('fs');
@@ -22,75 +22,83 @@ const exists = (p) => {
 };
 const filled = (v) => typeof v === 'string' && v.trim() !== '';
 
-/* ---------- 1. content.json parses ---------- */
-let data;
-try {
-  data = JSON.parse(read('content.json'));
-} catch (e) {
-  console.error('content.json nelze přečíst (poškozený JSON): ' + e.message);
-  process.exit(1);
+function load(file) {
+  try {
+    return JSON.parse(read(file));
+  } catch (e) {
+    console.error('Soubor ' + file + ' nelze přečíst: ' + e.message);
+    process.exit(1);
+  }
 }
 
-/* ---------- 2. gallery ---------- */
-if (!Array.isArray(data.galerie) || data.galerie.length === 0) {
-  fail('galerie: chybí nebo je prázdná');
+const galerie  = load('data/galerie.json').polozky;
+const vysledky = load('data/vysledky.json').polozky;
+const tituly   = load('data/tituly.json').polozky;
+const texty    = load('data/texty.json');
+const rodokmen = load('data/rodokmen.json');
+
+/* ---------- fotky ---------- */
+if (!Array.isArray(galerie) || galerie.length === 0) {
+  fail('Fotky: seznam je prázdný.');
 } else {
-  data.galerie.forEach((f, i) => {
-    const at = 'galerie[' + (i + 1) + ']';
-    if (!filled(f.soubor)) fail(at + ': chybí obrázek');
-    else if (!exists(f.soubor)) fail(at + ': obrázek neexistuje – ' + f.soubor);
-    ['popis', 'popis_de', 'popis_en'].forEach((k) => {
-      if (!filled(f[k])) fail(at + ': chybí ' + k);
-    });
+  galerie.forEach((f, i) => {
+    const at = 'Fotka č. ' + (i + 1);
+    if (!filled(f.soubor)) fail(at + ': chybí obrázek.');
+    else if (!exists(f.soubor)) fail(at + ': obrázek neexistuje (' + f.soubor + ').');
+    if (!filled(f.popis))    fail(at + ': chybí popisek česky.');
+    if (!filled(f.popis_de)) fail(at + ' („' + (f.popis || '?') + '“): chybí popisek německy.');
+    if (!filled(f.popis_en)) fail(at + ' („' + (f.popis || '?') + '“): chybí popisek anglicky.');
     if (f.velikost && !['normal', 'large', 'wide'].includes(f.velikost)) {
-      fail(at + ': neznámá velikost – ' + f.velikost);
+      fail(at + ': neznámá velikost dlaždice (' + f.velikost + ').');
     }
   });
 }
 
-/* ---------- 3. award counters ---------- */
-if (!Array.isArray(data.vystavni_vysledky)) {
-  fail('vystavni_vysledky: musí být seznam');
+/* ---------- počty ocenění ---------- */
+if (!Array.isArray(vysledky)) {
+  fail('Počty ocenění: chybí seznam.');
 } else {
-  data.vystavni_vysledky.forEach((r, i) => {
-    const at = 'vystavni_vysledky[' + (i + 1) + ']';
-    if (!filled(r.nazev)) fail(at + ': chybí název');
+  vysledky.forEach((r, i) => {
+    const at = 'Ocenění č. ' + (i + 1) + ' („' + (r.nazev || '?') + '“)';
+    if (!filled(r.nazev)) fail(at + ': chybí název.');
     if (!Number.isInteger(r.pocet) || r.pocet < 0) {
-      fail(at + ' (' + (r.nazev || '?') + '): počet musí být celé číslo 0 nebo vyšší');
+      fail(at + ': počet musí být celé číslo 0 nebo vyšší.');
     }
   });
 }
 
-/* ---------- 4. titles ---------- */
-if (!Array.isArray(data.tituly)) {
-  fail('tituly: musí být seznam');
+/* ---------- tituly ---------- */
+if (!Array.isArray(tituly)) {
+  fail('Tituly: chybí seznam.');
 } else {
-  data.tituly.forEach((t, i) => {
-    const at = 'tituly[' + (i + 1) + '] (' + (t.nazev || '?') + ')';
-    ['nazev', 'nazev_de', 'nazev_en', 'organizace'].forEach((k) => {
-      if (!filled(t[k])) fail(at + ': chybí ' + k);
-    });
-    if (!['gold', 'silver'].includes(t.stupen)) fail(at + ': stupeň musí být gold nebo silver');
-    if (filled(t.diplom) && !exists(t.diplom)) fail(at + ': diplom neexistuje – ' + t.diplom);
+  tituly.forEach((t, i) => {
+    const at = 'Titul č. ' + (i + 1) + ' („' + (t.nazev || '?') + '“)';
+    if (!filled(t.nazev))      fail(at + ': chybí název česky.');
+    if (!filled(t.nazev_de))   fail(at + ': chybí název německy.');
+    if (!filled(t.nazev_en))   fail(at + ': chybí název anglicky.');
+    if (!filled(t.organizace)) fail(at + ': chybí organizace.');
+    if (!['gold', 'silver'].includes(t.stupen)) fail(at + ': stupeň musí být zlatý nebo stříbrný.');
+    if (filled(t.diplom) && !exists(t.diplom)) fail(at + ': diplom neexistuje (' + t.diplom + ').');
   });
 }
 
-/* ---------- 5. text blocks ---------- */
-if (!data.texty || typeof data.texty !== 'object') {
-  fail('texty: chybí');
+/* ---------- texty ---------- */
+if (!texty || typeof texty !== 'object') {
+  fail('Texty: chybí.');
 } else {
-  Object.keys(data.texty).forEach((k) => {
+  Object.keys(texty).forEach((k) => {
+    const names = { cs: 'česky', de: 'německy', en: 'anglicky' };
     ['cs', 'de', 'en'].forEach((l) => {
-      if (!filled(data.texty[k][l])) fail('texty.' + k + ': chybí ' + l);
+      if (!filled(texty[k][l])) fail('Text „' + k + '“: chybí verze ' + names[l] + '.');
     });
   });
 }
 
-/* ---------- 6. pedigree ---------- */
-const rod = (data.rodokmen && data.rodokmen.url) || '';
-if (filled(rod) && !exists(rod)) fail('rodokmen: soubor neexistuje – ' + rod);
+/* ---------- rodokmen ---------- */
+const rod = (rodokmen && rodokmen.url) || '';
+if (filled(rod) && !exists(rod)) fail('Rodokmen: soubor neexistuje (' + rod + ').');
 
-/* ---------- 7. every data-i18n key exists in all three languages ---------- */
+/* ---------- překlady v index.html ---------- */
 try {
   const js = read('app.js');
   const open = js.indexOf('const i18n = {');
@@ -107,22 +115,20 @@ try {
   const keys = [...html.matchAll(/data-(?:i18n|placeholder)="([^"]+)"/g)].map((m) => m[1]);
   [...new Set(keys)].forEach((k) => {
     ['cs', 'de', 'en'].forEach((l) => {
-      if (!dict[l] || !filled(dict[l][k])) fail('překlad: chybí ' + l + '.' + k + ' (app.js)');
+      if (!dict[l] || !filled(dict[l][k])) fail('Překlad: chybí ' + l + '.' + k + ' v app.js.');
     });
   });
 } catch (e) {
   warn.push('kontrolu překladů nešlo spustit: ' + e.message);
 }
 
-/* ---------- report ---------- */
+/* ---------- výsledek ---------- */
 warn.forEach((w) => console.warn('VAROVÁNÍ: ' + w));
 if (errors.length) {
-  console.error('\nObsah nelze nasadit. Najdi tyto položky v administraci a oprav je:\n');
+  console.error('\nNová verze webu se nenasadila. Oprav v administraci tyto věci:\n');
   errors.forEach((e) => console.error('  • ' + e));
-  console.error('\nWeb zatím zůstává v poslední funkční verzi.\n');
+  console.error('\nNa webu zatím zůstává poslední funkční verze.\n');
   process.exit(1);
 }
-console.log('Obsah v pořádku: ' +
-  data.galerie.length + ' fotek, ' +
-  data.vystavni_vysledky.length + ' počtů, ' +
-  data.tituly.length + ' titulů.');
+console.log('Obsah v pořádku: ' + galerie.length + ' fotek, ' +
+  vysledky.length + ' počtů, ' + tituly.length + ' titulů.');
